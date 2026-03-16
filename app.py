@@ -120,7 +120,7 @@ class WebZhihuDownloader:
                     raise ValueError("用户不存在或页面未找到")
                 if resp.status_code == 403:
                     raise PermissionError(
-                        "请求被拒绝 (403)。知乎可能需要登录才能访问。请在「Cookie」字段中填写你的知乎 Cookie。"
+                        "请求被拒绝 (403)。知乎需要登录才能访问此内容，请填写 Cookie 后重试。"
                     )
                 if resp.status_code == 429:
                     wait = 10 * (attempt + 1)

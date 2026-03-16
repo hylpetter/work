@@ -14,6 +14,7 @@
             --danger: #ef4444;
             --danger-light: #fee2e2;
             --warn: #f59e0b;
+            --warn-light: #fef3c7;
             --gray-50: #f9fafb;
             --gray-100: #f3f4f6;
             --gray-200: #e5e7eb;
@@ -194,40 +195,50 @@
             color: var(--gray-700);
         }
 
-        .toggle-advanced {
+        /* Cookie section */
+        .cookie-section {
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .cookie-section.show {
+            display: block;
+        }
+
+        .cookie-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .cookie-header label {
+            margin-bottom: 0 !important;
+        }
+
+        .cookie-help-btn {
             display: inline-flex;
             align-items: center;
             gap: 4px;
             background: none;
             border: none;
-            color: var(--gray-500);
+            color: var(--primary);
             font-size: 13px;
             cursor: pointer;
-            padding: 4px 0;
-            margin-bottom: 12px;
+            padding: 2px 0;
         }
 
-        .toggle-advanced:hover { color: var(--primary); }
-
-        .toggle-advanced svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.2s;
+        .cookie-help-btn:hover {
+            text-decoration: underline;
         }
 
-        .toggle-advanced.open svg {
-            transform: rotate(90deg);
+        .cookie-help-btn svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
         }
 
-        .advanced-section {
-            display: none;
-        }
-
-        .advanced-section.show {
-            display: block;
-        }
-
-        .advanced-section textarea {
+        .cookie-textarea {
             width: 100%;
             padding: 10px 14px;
             border: 1.5px solid var(--gray-200);
@@ -242,10 +253,36 @@
             transition: all 0.2s;
         }
 
-        .advanced-section textarea:focus {
+        .cookie-textarea:focus {
             border-color: var(--primary);
             background: #fff;
             box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+        }
+
+        .cookie-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 0;
+            margin-bottom: 16px;
+        }
+
+        .cookie-toggle:hover { color: var(--primary); }
+
+        .cookie-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+            fill: currentColor;
+        }
+
+        .cookie-toggle.open svg {
+            transform: rotate(90deg);
         }
 
         .btn {
@@ -291,10 +328,43 @@
             transform: translateY(-1px);
         }
 
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
         .btn svg {
             width: 20px;
             height: 20px;
             fill: currentColor;
+        }
+
+        /* Tip banner */
+        .tip-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        .tip-banner svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+            flex-shrink: 0;
+            margin-top: 2px;
         }
 
         /* Progress */
@@ -367,32 +437,66 @@
             line-height: 1.8;
         }
 
-        .log-box::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .log-box::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .log-box::-webkit-scrollbar-thumb {
-            background: var(--gray-300);
-            border-radius: 3px;
-        }
+        .log-box::-webkit-scrollbar { width: 6px; }
+        .log-box::-webkit-scrollbar-track { background: transparent; }
+        .log-box::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
 
         .log-entry {
             padding: 2px 0;
             border-bottom: 1px solid var(--gray-100);
         }
 
-        .log-entry:last-child {
-            border-bottom: none;
+        .log-entry:last-child { border-bottom: none; }
+
+        /* Error with cookie retry */
+        .error-card {
+            display: none;
+            text-align: center;
+            padding: 28px;
+        }
+
+        .error-card.show { display: block; }
+
+        .error-card .error-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--warn-light);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .error-card .error-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--warn);
+        }
+
+        .error-card h2 {
+            font-size: 18px;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .error-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-bottom: 20px;
+        }
+
+        .error-card .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .error-card .btn-group .btn {
+            flex: 1;
         }
 
         /* Result */
-        #result-section {
-            display: none;
-        }
+        #result-section { display: none; }
 
         .result-banner {
             text-align: center;
@@ -453,9 +557,7 @@
             margin-top: 2px;
         }
 
-        .article-list {
-            margin-top: 20px;
-        }
+        .article-list { margin-top: 20px; }
 
         .article-list h3 {
             font-size: 15px;
@@ -485,18 +587,9 @@
             color: var(--gray-700);
         }
 
-        .article-table a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .article-table a:hover {
-            text-decoration: underline;
-        }
-
-        .article-table tr:last-child td {
-            border-bottom: none;
-        }
+        .article-table a { color: var(--primary); text-decoration: none; }
+        .article-table a:hover { text-decoration: underline; }
+        .article-table tr:last-child td { border-bottom: none; }
 
         .error-msg {
             display: none;
@@ -508,9 +601,7 @@
             margin-bottom: 16px;
         }
 
-        .error-msg.show {
-            display: block;
-        }
+        .error-msg.show { display: block; }
 
         .spinner {
             display: inline-block;
@@ -536,9 +627,7 @@
             margin-top: 12px;
         }
 
-        .btn-link:hover {
-            text-decoration: underline;
-        }
+        .btn-link:hover { text-decoration: underline; }
 
         footer {
             text-align: center;
@@ -547,12 +636,164 @@
             font-size: 13px;
         }
 
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 0;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            color: var(--gray-900);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .modal-body {
+            padding: 20px 24px 24px;
+        }
+
+        .modal-body p {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .step-list li {
+            counter-increment: steps;
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .step-list li::before {
+            content: counter(steps);
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            display: block;
+            font-size: 14px;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .step-content span {
+            font-size: 13px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        .step-content code {
+            background: var(--gray-100);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--primary-dark);
+        }
+
+        .step-content .key-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-600);
+            font-family: monospace;
+        }
+
+        .note-box {
+            background: var(--primary-light);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 13px;
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .note-box strong {
+            color: var(--primary);
+        }
+
         @media (max-width: 480px) {
             .container { padding: 24px 16px 60px; }
             header h1 { font-size: 22px; }
             .card { padding: 20px; }
             .options-row { grid-template-columns: 1fr; }
             .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .error-card .btn-group { flex-direction: column; }
         }
     </style>
 </head>
@@ -570,6 +811,11 @@
 
         <!-- Input Form -->
         <div id="form-section" class="card">
+            <div class="tip-banner">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span>直接粘贴链接就能用，一般不需要额外设置。如果提示需要登录，再填写 Cookie 即可。</span>
+            </div>
+
             <div class="form-group">
                 <label>用户主页链接</label>
                 <div class="input-wrapper">
@@ -597,16 +843,20 @@
                 </div>
             </div>
 
-            <button class="toggle-advanced" id="toggle-adv" type="button">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 5l7 7-7 7z"/></svg>
-                高级选项
+            <button class="cookie-toggle" id="cookie-toggle" type="button">
+                <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7z"/></svg>
+                填写 Cookie（一般不需要）
             </button>
 
-            <div class="advanced-section" id="adv-section">
-                <div class="form-group">
-                    <label>Cookie <span class="hint">(可选，用于访问需要登录的内容)</span></label>
-                    <textarea id="cookie-input" rows="2" placeholder="粘贴你的知乎 Cookie..."></textarea>
+            <div class="cookie-section" id="cookie-section">
+                <div class="cookie-header">
+                    <label>Cookie</label>
+                    <button class="cookie-help-btn" id="cookie-help-btn" type="button">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+                        怎么获取 Cookie？
+                    </button>
                 </div>
+                <textarea class="cookie-textarea" id="cookie-input" rows="2" placeholder="粘贴你的知乎 Cookie（如果提示 403 错误时再填写）"></textarea>
             </div>
 
             <div class="error-msg" id="error-msg"></div>
@@ -633,6 +883,25 @@
             <div class="progress-text" id="progress-text">正在连接...</div>
 
             <div class="log-box" id="log-box"></div>
+        </div>
+
+        <!-- Error with Cookie Retry -->
+        <div id="error-section" class="card error-card">
+            <div class="error-icon">
+                <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            </div>
+            <h2 id="error-title">需要登录才能访问</h2>
+            <p id="error-detail">知乎限制了未登录的访问。请提供你的知乎 Cookie 后重试。</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="retry-with-cookie-btn" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                    填写 Cookie 后重试
+                </button>
+                <button class="btn btn-outline" id="error-help-btn" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+                    怎么获取？
+                </button>
+            </div>
         </div>
 
         <!-- Result -->
@@ -692,16 +961,105 @@
         </footer>
     </div>
 
+    <!-- Cookie Help Modal -->
+    <div class="modal-overlay" id="cookie-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>如何获取知乎 Cookie</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Cookie 是浏览器保存的登录凭证。获取它只需要简单几步，不用安装任何东西：</p>
+
+                <ol class="step-list">
+                    <li>
+                        <div class="step-content">
+                            <strong>在浏览器中打开知乎并登录</strong>
+                            <span>访问 <a href="https://www.zhihu.com" target="_blank">www.zhihu.com</a>，确保你已经登录了自己的账号</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-content">
+                            <strong>打开浏览器开发者工具</strong>
+                            <span>按键盘上的 <span class="key-hint">F12</span> 键，或者右键页面选择「检查」<br>Mac 用户可以按 <span class="key-hint">Cmd + Option + I</span></span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-content">
+                            <strong>切换到「Network」(网络) 标签</strong>
+                            <span>在开发者工具顶部找到「Network」或「网络」标签并点击</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-content">
+                            <strong>刷新页面</strong>
+                            <span>按 <span class="key-hint">F5</span> 或 <span class="key-hint">Ctrl + R</span> 刷新知乎页面，这时会看到很多请求出现</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-content">
+                            <strong>找到 Cookie</strong>
+                            <span>点击列表中的任意一个请求，在右侧找到「Headers」(请求头)，向下滚动找到 <code>Cookie:</code> 那一行，把后面的全部内容复制下来</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-content">
+                            <strong>粘贴到本工具</strong>
+                            <span>回到本页面，把复制的内容粘贴到「Cookie」输入框中，然后点击「开始下载」</span>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="note-box">
+                    <strong>小贴士：</strong>Cookie 就像你的登录通行证。本工具只会用它来请求知乎的文章数据，不会将其发送到任何第三方服务器。如果你不放心，下载完成后可以去知乎设置页面退出登录来让 Cookie 失效。
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         const $ = (sel) => document.querySelector(sel);
         let currentTaskId = null;
+        let lastUrl = "";
+        let needsCookie = false;
 
-        // Toggle advanced
-        $("#toggle-adv").addEventListener("click", () => {
-            const btn = $("#toggle-adv");
-            const sec = $("#adv-section");
+        // Cookie toggle
+        $("#cookie-toggle").addEventListener("click", () => {
+            const btn = $("#cookie-toggle");
+            const sec = $("#cookie-section");
             btn.classList.toggle("open");
             sec.classList.toggle("show");
+        });
+
+        // Cookie help
+        function openCookieHelp() {
+            $("#cookie-modal").classList.add("show");
+        }
+
+        function closeCookieHelp() {
+            $("#cookie-modal").classList.remove("show");
+        }
+
+        $("#cookie-help-btn").addEventListener("click", openCookieHelp);
+        $("#error-help-btn").addEventListener("click", openCookieHelp);
+        $("#modal-close").addEventListener("click", closeCookieHelp);
+        $("#cookie-modal").addEventListener("click", (e) => {
+            if (e.target === $("#cookie-modal")) closeCookieHelp();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeCookieHelp();
+        });
+
+        // Retry with cookie from error page
+        $("#retry-with-cookie-btn").addEventListener("click", () => {
+            hideAllSections();
+            $("#form-section").style.display = "block";
+            // Auto-open cookie section
+            $("#cookie-toggle").classList.add("open");
+            $("#cookie-section").classList.add("show");
+            $("#cookie-input").focus();
+            resetButton();
         });
 
         // Start download
@@ -717,6 +1075,7 @@
                 return;
             }
 
+            lastUrl = url;
             const format = $("#format-select").value;
             const images = $("#images-check").checked;
             const cookie = $("#cookie-input").value.trim();
@@ -750,7 +1109,6 @@
 
         function listenEvents(taskId) {
             const es = new EventSource(`/api/events/${taskId}`);
-            const logBox = $("#log-box");
 
             es.addEventListener("status", (e) => {
                 const d = JSON.parse(e.data);
@@ -791,10 +1149,16 @@
 
             es.addEventListener("error", (e) => {
                 const d = JSON.parse(e.data);
-                addLog(`错误: ${d.message}`);
-                $("#progress-text").textContent = d.message;
-                $("#progress-bar").style.background = "var(--danger)";
-                $("#progress-bar").style.width = "100%";
+                const msg = d.message || "";
+
+                if (msg.includes("403") || msg.includes("登录")) {
+                    showCookieError(msg);
+                } else {
+                    addLog(`错误: ${msg}`);
+                    $("#progress-text").textContent = msg;
+                    $("#progress-bar").style.background = "var(--danger)";
+                    $("#progress-bar").style.width = "100%";
+                }
             });
 
             es.addEventListener("complete", (e) => {
@@ -820,18 +1184,40 @@
             box.scrollTop = box.scrollHeight;
         }
 
-        function showProgress() {
+        function hideAllSections() {
             $("#form-section").style.display = "none";
-            $("#progress-section").style.display = "block";
+            $("#progress-section").style.display = "none";
             $("#result-section").style.display = "none";
+            $("#error-section").style.display = "none";
+            $("#error-section").classList.remove("show");
+        }
+
+        function showProgress() {
+            hideAllSections();
+            $("#progress-section").style.display = "block";
             $("#log-box").innerHTML = "";
             $("#progress-bar").style.width = "0%";
             $("#progress-bar").style.background = "";
             $("#user-card").style.display = "none";
         }
 
+        function showCookieError(msg) {
+            hideAllSections();
+            $("#error-section").style.display = "block";
+            $("#error-section").classList.add("show");
+            if (msg.includes("不存在")) {
+                $("#error-title").textContent = "用户不存在";
+                $("#error-detail").textContent = msg;
+                $("#retry-with-cookie-btn").style.display = "none";
+            } else {
+                $("#error-title").textContent = "需要登录才能访问";
+                $("#error-detail").textContent = "知乎限制了未登录用户的访问。请提供你的知乎 Cookie 后重试，获取 Cookie 非常简单。";
+                $("#retry-with-cookie-btn").style.display = "inline-flex";
+            }
+        }
+
         function showResult(data) {
-            $("#progress-section").style.display = "none";
+            hideAllSections();
             $("#result-section").style.display = "block";
 
             $("#result-subtitle").textContent = data.message;
@@ -841,6 +1227,8 @@
 
             if (data.fail > 0) {
                 $("#stat-fail").style.color = "var(--danger)";
+            } else {
+                $("#stat-fail").style.color = "var(--primary)";
             }
 
             const tbody = $("#article-tbody");
@@ -885,9 +1273,8 @@
                 fetch(`/api/cleanup/${currentTaskId}`, { method: "POST" });
             }
             currentTaskId = null;
+            hideAllSections();
             $("#form-section").style.display = "block";
-            $("#result-section").style.display = "none";
-            $("#progress-section").style.display = "none";
             $("#url-input").value = "";
             resetButton();
         });
