@@ -1,91 +1,92 @@
 # 知乎文章批量下载工具
 
-一个用于批量下载知乎用户所有文章的工具。支持 **网页版** 和 **命令行** 两种使用方式。
+粘贴知乎博主的主页链接，一键下载他所有的文章。提供网页界面，打开浏览器就能用。
 
-只需粘贴知乎博主的主页链接，即可一键下载其全部文章。
+---
+
+## 快速上手（3 步搞定）
+
+### 第一步：下载本工具
+
+点击本页面绿色的 **Code** 按钮，选择 **Download ZIP**，下载后解压到任意文件夹。
+
+> 如果你熟悉 Git，也可以用 `git clone` 克隆仓库。
+
+### 第二步：安装 Python（如果还没装的话）
+
+去 [python.org/downloads](https://www.python.org/downloads/) 下载安装 Python。
+
+**安装时一定要勾选 `Add Python to PATH`**（非常重要！）
+
+> 如果你已经装了 Python，跳过这步。
+
+### 第三步：双击启动
+
+| 你的电脑系统 | 双击哪个文件 |
+|---|---|
+| **Windows** | 双击 `start.bat` |
+| **Mac / Linux** | 双击 `start.sh`（或在终端运行 `./start.sh`） |
+
+脚本会自动帮你安装依赖、启动服务，并自动打开浏览器。
+
+打开后你会看到一个网页，在里面：
+1. 粘贴知乎博主的主页链接（例如 `https://www.zhihu.com/people/xxx`）
+2. 点击「开始下载」
+3. 等下载完，点「下载 ZIP 压缩包」保存到电脑
+
+**就这么简单，不需要输入任何命令。**
+
+---
+
+## 常见问题
+
+### 提示"没有找到 Python"？
+
+去 [python.org/downloads](https://www.python.org/downloads/) 安装 Python，安装时**一定要勾选 `Add Python to PATH`**。
+
+### 提示"403 需要登录"？
+
+说明知乎限制了访问。点页面上的「怎么获取 Cookie？」按钮，跟着 6 步图文指引操作即可（30 秒搞定）。
+
+### 下载速度慢？
+
+为了避免被知乎封禁，工具会在每篇文章之间等待 1.5 秒。这是正常的，请耐心等待。
+
+### 安装依赖时报错？
+
+可能是网络问题。脚本会自动切换到国内清华镜像重试。如果还是失败，手动运行：
+
+```
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+---
 
 ## 功能特性
 
-- **网页界面**: 打开浏览器就能用，无需任何技术基础
-- **实时进度**: 下载过程实时显示进度和日志
-- **一键打包**: 下载完成后自动打包为 ZIP，一键下载到本地
-- **多种格式**: 支持 Markdown、HTML、JSON 三种输出格式
-- **图片下载**: 可选下载文章中的所有图片到本地
-- **文章索引**: 自动生成文章列表，一目了然
+- **网页界面** - 打开浏览器就能用，不需要任何技术基础
+- **实时进度** - 下载过程实时显示进度
+- **一键打包** - 下载完成后打包为 ZIP，一键保存
+- **多种格式** - 支持 Markdown、HTML、JSON 三种格式
+- **图片下载** - 可选下载文章中的图片到本地
+- **Cookie 指引** - 遇到 403 时提供详细的 Cookie 获取教程
 
-## 快速开始
+## 命令行用法（进阶）
 
-### 1. 安装依赖
+如果你熟悉命令行，也可以直接用命令行版本：
 
 ```bash
+# 安装依赖
 pip install -r requirements.txt
-```
 
-### 2. 启动网页版（推荐）
-
-```bash
+# 启动网页版
 python3 app.py
-```
 
-然后打开浏览器访问 **http://localhost:5000**
-
-使用步骤：
-1. 粘贴知乎用户的主页链接（例如 `https://www.zhihu.com/people/xxx`）
-2. 选择输出格式（Markdown / HTML / JSON）
-3. 点击「开始下载」
-4. 等待下载完成，点击「下载 ZIP 压缩包」保存到本地
-
-### 3. 命令行版
-
-如果你更喜欢命令行，也可以直接运行：
-
-```bash
+# 或者用命令行直接下载
 python3 zhihu_downloader.py https://www.zhihu.com/people/xxx
-```
-
-更多命令行选项：
-
-```bash
-python3 zhihu_downloader.py https://www.zhihu.com/people/xxx -o ./output
 python3 zhihu_downloader.py https://www.zhihu.com/people/xxx --format html --images
 python3 zhihu_downloader.py https://www.zhihu.com/people/xxx --cookie 'your_cookie'
 ```
-
-| 参数 | 说明 |
-|------|------|
-| `-o, --output` | 输出目录（默认: `./zhihu_articles`） |
-| `--format` | 输出格式: `markdown` / `html` / `json` |
-| `--images` | 同时下载文章中的图片 |
-| `--cookie` | 知乎登录 Cookie |
-| `--delay` | 请求间隔秒数（默认: 1.5） |
-
-## 获取 Cookie（遇到 403 时使用）
-
-如果提示需要登录才能访问：
-
-1. 在浏览器中登录知乎
-2. 按 **F12** 打开开发者工具
-3. 切换到 **Network**（网络）标签
-4. 刷新页面，点击任意一个请求
-5. 在请求头中找到 `Cookie` 字段，复制其值
-6. 粘贴到网页的「Cookie」输入框，或通过 `--cookie` 参数传入
-
-## 输出结构
-
-```
-zhihu_articles/
-└── 用户名/
-    ├── INDEX.md                        # 文章索引
-    ├── 2024-01-15_文章标题1.md         # 文章内容
-    ├── 2024-01-10_文章标题2.md
-    └── ...
-```
-
-## 注意事项
-
-- 请合理使用，避免过于频繁的请求
-- 下载的内容仅供个人学习使用，请尊重原作者版权
-- 知乎可能随时更新其 API，如果工具失效请提交 issue
 
 ## 运行测试
 
