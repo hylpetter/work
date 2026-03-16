@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知乎文章批量下载</title>
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-light: #e8f0fe;
+            --primary-dark: #0050cc;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --warn: #f59e0b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,102,255,0.3);
+        }
+
+        header .logo svg {
+            width: 36px;
+            height: 36px;
+            fill: #fff;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--gray-500);
+            font-size: 15px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px;
+            margin-bottom: 20px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 6px;
+        }
+
+        .form-group .hint {
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input[type="text"],
+        .input-wrapper textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+        }
+
+        .input-wrapper input::placeholder,
+        .input-wrapper textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .options-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            outline: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            background: var(--gray-50);
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--primary);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-label span {
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        .toggle-advanced {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 0;
+            margin-bottom: 12px;
+        }
+
+        .toggle-advanced:hover { color: var(--primary); }
+
+        .toggle-advanced svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+        }
+
+        .toggle-advanced.open svg {
+            transform: rotate(90deg);
+        }
+
+        .advanced-section {
+            display: none;
+        }
+
+        .advanced-section.show {
+            display: block;
+        }
+
+        .advanced-section textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            resize: vertical;
+            min-height: 60px;
+            font-family: monospace;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .advanced-section textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0,102,255,0.25);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0,102,255,0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(16,185,129,0.25);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Progress */
+        #progress-section {
+            display: none;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-card img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .user-card .user-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .user-card .user-details p {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .progress-bar-container {
+            background: var(--gray-100);
+            border-radius: 100px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 100px;
+            background: linear-gradient(90deg, var(--primary), #4d8fff);
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .log-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 12px 16px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+
+        .log-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .log-box::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .log-box::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 3px;
+        }
+
+        .log-entry {
+            padding: 2px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        /* Result */
+        #result-section {
+            display: none;
+        }
+
+        .result-banner {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .result-banner .icon-success {
+            width: 56px;
+            height: 56px;
+            background: var(--success-light);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .result-banner .icon-success svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--success);
+        }
+
+        .result-banner h2 {
+            font-size: 20px;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .result-banner p {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 14px;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .stat-item .num {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-item .label {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .article-list {
+            margin-top: 20px;
+        }
+
+        .article-list h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 10px;
+        }
+
+        .article-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .article-table th {
+            text-align: left;
+            padding: 10px 12px;
+            background: var(--gray-50);
+            color: var(--gray-500);
+            font-weight: 500;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .article-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .article-table a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .article-table a:hover {
+            text-decoration: underline;
+        }
+
+        .article-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .error-msg {
+            display: none;
+            padding: 14px 18px;
+            background: var(--danger-light);
+            color: var(--danger);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            margin-top: 12px;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: var(--gray-400);
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 24px 16px 60px; }
+            header h1 { font-size: 22px; }
+            .card { padding: 20px; }
+            .options-row { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5H5zm2 2h4v4H7V7zm0 6h10v2H7v-2zm0 3h10v2H7v-2zm6-9h4v2h-4V7zm0 3h4v2h-4v-2z"/>
+                </svg>
+            </div>
+            <h1>知乎文章批量下载</h1>
+            <p>粘贴博主主页链接，一键下载全部文章</p>
+        </header>
+
+        <!-- Input Form -->
+        <div id="form-section" class="card">
+            <div class="form-group">
+                <label>用户主页链接</label>
+                <div class="input-wrapper">
+                    <input type="text" id="url-input" placeholder="https://www.zhihu.com/people/xxx" autofocus>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="options-row">
+                    <div>
+                        <label>输出格式</label>
+                        <select id="format-select">
+                            <option value="markdown">Markdown (.md)</option>
+                            <option value="html">HTML (.html)</option>
+                            <option value="json">JSON (.json)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>&nbsp;</label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="images-check">
+                            <span>下载图片到本地</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="toggle-advanced" id="toggle-adv" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 5l7 7-7 7z"/></svg>
+                高级选项
+            </button>
+
+            <div class="advanced-section" id="adv-section">
+                <div class="form-group">
+                    <label>Cookie <span class="hint">(可选，用于访问需要登录的内容)</span></label>
+                    <textarea id="cookie-input" rows="2" placeholder="粘贴你的知乎 Cookie..."></textarea>
+                </div>
+            </div>
+
+            <div class="error-msg" id="error-msg"></div>
+
+            <button class="btn btn-primary" id="start-btn" type="button">
+                <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                开始下载
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div id="progress-section" class="card">
+            <div id="user-card" class="user-card" style="display:none;">
+                <img id="user-avatar" src="" alt="">
+                <div class="user-details">
+                    <h3 id="user-name"></h3>
+                    <p id="user-headline"></p>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-text" id="progress-text">正在连接...</div>
+
+            <div class="log-box" id="log-box"></div>
+        </div>
+
+        <!-- Result -->
+        <div id="result-section" class="card">
+            <div class="result-banner">
+                <div class="icon-success">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4.1 14.1 9 19 20.3 7.7l-1.4-1.4z"/></svg>
+                </div>
+                <h2 id="result-title">下载完成！</h2>
+                <p id="result-subtitle"></p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="num" id="stat-total">0</div>
+                    <div class="label">总文章数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num" id="stat-success">0</div>
+                    <div class="label">成功下载</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num" id="stat-fail">0</div>
+                    <div class="label">下载失败</div>
+                </div>
+            </div>
+
+            <button class="btn btn-success" id="download-btn" type="button">
+                <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                下载 ZIP 压缩包
+            </button>
+
+            <div class="article-list" id="article-list">
+                <h3>文章列表</h3>
+                <div style="overflow-x:auto;">
+                    <table class="article-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>标题</th>
+                                <th>日期</th>
+                                <th>赞同</th>
+                            </tr>
+                        </thead>
+                        <tbody id="article-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="text-align:center;">
+                <button class="btn-link" id="restart-btn" type="button">继续下载其他用户的文章</button>
+            </div>
+        </div>
+
+        <footer>
+            请合理使用，尊重原作者版权
+        </footer>
+    </div>
+
+    <script>
+        const $ = (sel) => document.querySelector(sel);
+        let currentTaskId = null;
+
+        // Toggle advanced
+        $("#toggle-adv").addEventListener("click", () => {
+            const btn = $("#toggle-adv");
+            const sec = $("#adv-section");
+            btn.classList.toggle("open");
+            sec.classList.toggle("show");
+        });
+
+        // Start download
+        $("#start-btn").addEventListener("click", startDownload);
+        $("#url-input").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") startDownload();
+        });
+
+        async function startDownload() {
+            const url = $("#url-input").value.trim();
+            if (!url) {
+                showError("请输入知乎用户的主页链接");
+                return;
+            }
+
+            const format = $("#format-select").value;
+            const images = $("#images-check").checked;
+            const cookie = $("#cookie-input").value.trim();
+
+            hideError();
+            $("#start-btn").disabled = true;
+            $("#start-btn").innerHTML = '<span class="spinner"></span> 正在启动...';
+
+            try {
+                const resp = await fetch("/api/start", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url, format, images, cookie }),
+                });
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                    showError(data.error || "启动失败");
+                    resetButton();
+                    return;
+                }
+
+                currentTaskId = data.task_id;
+                showProgress();
+                listenEvents(data.task_id);
+            } catch (e) {
+                showError("网络错误，请重试");
+                resetButton();
+            }
+        }
+
+        function listenEvents(taskId) {
+            const es = new EventSource(`/api/events/${taskId}`);
+            const logBox = $("#log-box");
+
+            es.addEventListener("status", (e) => {
+                const d = JSON.parse(e.data);
+                addLog(d.message);
+            });
+
+            es.addEventListener("user_info", (e) => {
+                const d = JSON.parse(e.data);
+                $("#user-card").style.display = "flex";
+                if (d.avatar) {
+                    $("#user-avatar").src = d.avatar;
+                    $("#user-avatar").style.display = "block";
+                } else {
+                    $("#user-avatar").style.display = "none";
+                }
+                $("#user-name").textContent = d.name;
+                let sub = [];
+                if (d.headline) sub.push(d.headline);
+                sub.push(`${d.articles_count} 篇文章`);
+                $("#user-headline").textContent = sub.join(" · ");
+                addLog(`用户: ${d.name}，共 ${d.articles_count} 篇文章`);
+            });
+
+            es.addEventListener("progress", (e) => {
+                const d = JSON.parse(e.data);
+                const pct = d.total > 0 ? Math.round((d.current / d.total) * 100) : 0;
+                $("#progress-bar").style.width = pct + "%";
+                $("#progress-text").textContent = d.message;
+                if (d.phase === "download" && d.title) {
+                    addLog(`下载: ${d.title}`);
+                }
+            });
+
+            es.addEventListener("log", (e) => {
+                const d = JSON.parse(e.data);
+                addLog(d.message);
+            });
+
+            es.addEventListener("error", (e) => {
+                const d = JSON.parse(e.data);
+                addLog(`错误: ${d.message}`);
+                $("#progress-text").textContent = d.message;
+                $("#progress-bar").style.background = "var(--danger)";
+                $("#progress-bar").style.width = "100%";
+            });
+
+            es.addEventListener("complete", (e) => {
+                const d = JSON.parse(e.data);
+                showResult(d);
+            });
+
+            es.addEventListener("done", () => {
+                es.close();
+            });
+
+            es.onerror = () => {
+                es.close();
+            };
+        }
+
+        function addLog(msg) {
+            const box = $("#log-box");
+            const entry = document.createElement("div");
+            entry.className = "log-entry";
+            entry.textContent = msg;
+            box.appendChild(entry);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function showProgress() {
+            $("#form-section").style.display = "none";
+            $("#progress-section").style.display = "block";
+            $("#result-section").style.display = "none";
+            $("#log-box").innerHTML = "";
+            $("#progress-bar").style.width = "0%";
+            $("#progress-bar").style.background = "";
+            $("#user-card").style.display = "none";
+        }
+
+        function showResult(data) {
+            $("#progress-section").style.display = "none";
+            $("#result-section").style.display = "block";
+
+            $("#result-subtitle").textContent = data.message;
+            $("#stat-total").textContent = data.total;
+            $("#stat-success").textContent = data.success;
+            $("#stat-fail").textContent = data.fail;
+
+            if (data.fail > 0) {
+                $("#stat-fail").style.color = "var(--danger)";
+            }
+
+            const tbody = $("#article-tbody");
+            tbody.innerHTML = "";
+            (data.articles || []).forEach((a, i) => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td><a href="${a.url}" target="_blank" rel="noopener">${escHtml(a.title)}</a></td>
+                    <td>${a.date || "-"}</td>
+                    <td>${a.voteup}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            $("#download-btn").onclick = () => {
+                window.location.href = `/api/download/${currentTaskId}`;
+            };
+        }
+
+        function showError(msg) {
+            const el = $("#error-msg");
+            el.textContent = msg;
+            el.classList.add("show");
+        }
+
+        function hideError() {
+            $("#error-msg").classList.remove("show");
+        }
+
+        function resetButton() {
+            const btn = $("#start-btn");
+            btn.disabled = false;
+            btn.innerHTML = `
+                <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                开始下载
+            `;
+        }
+
+        $("#restart-btn").addEventListener("click", () => {
+            if (currentTaskId) {
+                fetch(`/api/cleanup/${currentTaskId}`, { method: "POST" });
+            }
+            currentTaskId = null;
+            $("#form-section").style.display = "block";
+            $("#result-section").style.display = "none";
+            $("#progress-section").style.display = "none";
+            $("#url-input").value = "";
+            resetButton();
+        });
+
+        function escHtml(str) {
+            const d = document.createElement("div");
+            d.textContent = str;
+            return d.innerHTML;
+        }
+    </script>
+</body>
+</html>
